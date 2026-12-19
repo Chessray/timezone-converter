@@ -19,16 +19,12 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-java@v6
         with:
-          distribution: temurin
+          distribution: zulu
           java-package: jdk+fx
           java-version: '25'
+          cache: maven
       - name: Select Java 25 compiler with JavaFX
         run: echo "APP_JAVAC=$JAVA_HOME/bin/javac" >> "$GITHUB_ENV"
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '25'
-          cache: maven
       - run: >-
           mvn --batch-mode --no-transfer-progress
           -Dmaven.compiler.fork=true
