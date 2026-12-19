@@ -21,6 +21,15 @@ jobs:
         with:
           distribution: zulu
           java-package: jdk+fx
+          java-version: '8'
+      - name: Select Java 8 compiler with JavaFX
+        run: echo "APP_JAVAC=$JAVA_HOME/bin/javac" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
           java-version: '17'
           cache: maven
-      - run: mvn --batch-mode --no-transfer-progress verify
+      - run: >-
+          mvn --batch-mode --no-transfer-progress
+          -Dmaven.compiler.fork=true
+          -Dmaven.compiler.executable="$APP_JAVAC" verify
