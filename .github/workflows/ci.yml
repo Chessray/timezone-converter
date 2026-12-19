@@ -19,10 +19,10 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-java@v6
         with:
-          distribution: zulu
+          distribution: temurin
           java-package: jdk+fx
-          java-version: '8'
-      - name: Select Java 8 compiler with JavaFX
+          java-version: '25'
+      - name: Select Java 25 compiler with JavaFX
         run: echo "APP_JAVAC=$JAVA_HOME/bin/javac" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v6
         with:
