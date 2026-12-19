@@ -28,7 +28,6 @@ import javafx.collections.ObservableList;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.PostConstruct;
 import java.io.File;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -39,6 +38,8 @@ import java.util.List;
 
 import static javafx.collections.FXCollections.observableArrayList;
 import static org.apache.commons.collections4.CollectionUtils.isNotEmpty;
+
+import javax.annotation.PostConstruct;
 
 /**
  * @author Raimund Klein <raimund.klein@gmx.de>
@@ -73,10 +74,11 @@ public class ApplicationModel {
                 Ordering<ZoneId>() {
                     @Override
                     public int compare(final ZoneId zoneId1, final ZoneId zoneId2) {
-                        return ComparisonChain.start().compare(zoneId1.toString(), zoneId2.toString()).result();
+                        return ComparisonChain.start().compare(String.valueOf(zoneId1), String.valueOf(zoneId2)).result();
                     }
                 }.nullsFirst());
-        ZoneId.getAvailableZoneIds().stream().forEach(zoneId -> {
+        ZoneId.getAvailableZoneIds()
+              .forEach(zoneId -> {
             final ZoneId zoneIdObject = ZoneId.of(zoneId);
             zoneIdMap.put(zoneIdObject.getRules().getStandardOffset(Instant.now()), zoneIdObject);
         });
